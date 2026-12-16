@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ピックアップの アプリ</title>
+<meta name="description" content="こどもと あそべる ゲームから、おとなの 毎日に 役立つ アプリまで。ピックアップの アプリの 一覧です。">
+<meta property="og:title" content="ピックアップの アプリ">
+<meta property="og:description" content="こどもと あそべる ゲームから、おとなの 毎日に 役立つ アプリまで。ピックアップの アプリの 一覧です。">
+<meta name="theme-color" content="#fff4e6">
+<style>
+:root {
+  --bg: #fff4e6;
+  --card: #ffffff;
+  --text: #4a3b33;
+  --muted: #8a7a6e;
+  --accent: #f08a5d;
+  --kids: #5bb58a;
+  --all: #7a8fd6;
+  --soft: #ffe9d2;
+  --border: #f1dcc4;
+  --btn: #3a302b;
+  --btn-text: #ffffff;
+}
+/* 暗い表示には切りかえない。カードと同じクリーム色を、どの端末でも見せる（2026-11-07） */
+:root { color-scheme: light; }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font-family: "Hiragino Maru Gothic ProN", "Hiragino Sans", "Yu Gothic", "Meiryo", system-ui, sans-serif;
+  font-size: 16px; line-height: 1.7;
+}
+main { max-width: 760px; margin: 0 auto; padding: 14px 16px 40px; }
+.lang { display: flex; justify-content: flex-end; }
+.lang button {
+  font: inherit; font-size: 13px; color: var(--muted); background: none;
+  border: 1px solid var(--border); border-radius: 999px; padding: 2px 12px; cursor: pointer;
+}
+.hero { text-align: center; padding: 10px 4px 18px; }
+.hero .faces { display: flex; justify-content: center; gap: 6px; margin-bottom: 12px; }
+.hero .faces img { width: 44px; height: 44px; border-radius: 12px; box-shadow: 0 2px 6px rgba(0,0,0,.08); }
+.hero .faces img:nth-child(odd) { transform: translateY(5px) rotate(-4deg); }
+.hero .faces img:nth-child(even) { transform: rotate(4deg); }
+h1 { font-size: 26px; line-height: 1.4; margin: 0; letter-spacing: .02em; }
+.lead { margin: 8px 0 0; font-size: 15px; color: var(--muted); }
+.lead strong { color: var(--accent); }
+.list { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+@media (min-width: 640px) { .list { grid-template-columns: 1fr 1fr; } }
+.app {
+  background: var(--card); border: 1px solid var(--border); border-radius: 20px;
+  padding: 14px; display: grid; grid-template-columns: 72px 1fr; gap: 4px 14px; align-items: start;
+}
+.app img { width: 72px; height: 72px; border-radius: 17px; grid-row: span 2; background: var(--soft); }
+.app .ph { width: 72px; height: 72px; border-radius: 50%; grid-row: span 2; background: var(--soft); }
+.app h2 { font-size: 18px; margin: 2px 0 0; line-height: 1.35; }
+.app h2 a { color: inherit; text-decoration: none; }
+.app .sub { margin: 0; font-size: 14px; color: var(--muted); line-height: 1.5; }
+.tag { display: inline-block; font-size: 12px; line-height: 1; padding: 4px 8px; border-radius: 999px; color: #fff; margin-right: 6px; vertical-align: 2px; }
+.tag.kids { background: var(--kids); }
+.tag.all { background: var(--all); }
+.stores { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.store {
+  flex: 1 1 140px; display: flex; align-items: center; justify-content: center; gap: 6px;
+  min-height: 44px; padding: 8px 12px; border-radius: 12px; font-size: 14px; font-weight: 700;
+  text-decoration: none; background: var(--btn); color: var(--btn-text);
+}
+.store small { font-weight: 400; opacity: .8; font-size: 11px; display: block; line-height: 1.1; }
+.store span { line-height: 1.2; text-align: left; }
+.store.soon { background: transparent; border: 1.5px dashed var(--border); color: var(--muted); font-weight: 400; }
+.note { text-align: center; font-size: 13px; color: var(--muted); margin: 22px 0 0; }
+footer { text-align: center; font-size: 12px; color: var(--muted); margin-top: 26px; }
+</style>
+</head>
+<body>
+<main>
+  <div class="lang"><button type="button" id="lang">English</button></div>
+
+  <div class="hero">
+    <div class="faces" id="faces" aria-hidden="true"></div>
+    <h1 data-ja="ピックアップの アプリ" data-en="Apps by Picup">ピックアップの アプリ</h1>
+    <p class="lead" data-ja="こどもと あそべる ゲームから、おとなの 毎日に 役立つ アプリまで。" data-en="From games to play with your kids to handy apps for everyday life.">こどもと あそべる ゲームから、おとなの 毎日に 役立つ アプリまで。</p>
+  </div>
+
+  <ul class="list" id="list"></ul>
+
+  <p class="note" data-ja="「もうすぐ」の アプリは、ストアに 出たら ここから 入れられます。" data-en="Apps marked “Coming soon” will be linked here once they are in the store.">「もうすぐ」の アプリは、ストアに 出たら ここから 入れられます。</p>
+
+  <footer data-ja="配信：Picup Inc." data-en="Published by Picup Inc.">配信：Picup Inc.</footer>
+</main>
+
+<script src="/family/apps.js"></script>
+<script>
+(function () {
+  var apps = (window.FAMILY_APPS || []).filter(function (a) { return a.show; });
+  var ua = navigator.userAgent || "";
+  var isIOS = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  var isAndroid = /Android/.test(ua);
+  var lang = "ja";
+  try { lang = localStorage.getItem("family_lang") || ""; } catch (e) {}
+  var q = (location.search.match(/[?&]lang=(ja|en)/) || [])[1];
+  if (q) lang = q;
+  if (lang !== "ja" && lang !== "en") lang = /^ja/i.test(navigator.language || "ja") ? "ja" : "en";
+
+  var T = {
+    ja: { kids: "こども", all: "おとなも", soon: "もうすぐ", more: "くわしく" },
+    en: { kids: "Kids", all: "All ages", soon: "Coming soon", more: "Details" }
+  };
+
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+
+  function storeBtn(kind, st, t) {
+    var label = kind === "ios" ? "App Store" : "Google Play";
+    var dev = kind === "ios" ? "iPhone・iPad" : "Android";
+    if (st && st.live && st.id) {
+      var href = kind === "ios"
+        ? "https://apps.apple.com/" + (lang === "ja" ? "jp/" : "") + "app/id" + st.id
+        : "https://play.google.com/store/apps/details?id=" + st.id;
+      return '<a class="store" href="' + href + '" rel="noopener"><span><small>' + dev + '</small>' + label + '</span></a>';
+    }
+    return '<span class="store soon"><span><small>' + dev + '</small>' + t.soon + '</span></span>';
+  }
+
+  function render() {
+    var t = T[lang];
+    document.documentElement.lang = lang;
+    document.querySelectorAll("[data-ja]").forEach(function (el) { el.innerHTML = el.getAttribute("data-" + lang); });
+    document.title = document.querySelector("h1").textContent;
+    document.getElementById("lang").textContent = lang === "ja" ? "English" : "日本語";
+
+    var order = isAndroid ? ["android", "ios"] : ["ios", "android"];
+    document.getElementById("list").innerHTML = apps.map(function (a) {
+      var name = lang === "ja" ? a.name : a.en;
+      var sub = lang === "ja" ? a.sub : a.subEn;
+      var icon = '<img src="/family/icons/' + a.key + '.jpg" alt="" width="72" height="72" loading="lazy" onerror="this.outerHTML=\'<span class=ph></span>\'">';
+      var title = a.page ? '<a href="' + a.page + '">' + esc(name) + '</a>' : esc(name);
+      return '<li class="app">' + icon +
+        '<h2>' + title + '</h2>' +
+        '<p class="sub"><span class="tag ' + (a.kids ? "kids" : "all") + '">' + (a.kids ? t.kids : t.all) + '</span>' + esc(sub) + '</p>' +
+        '<div class="stores">' + order.map(function (k) { return storeBtn(k, a[k], t); }).join("") + '</div>' +
+        '</li>';
+    }).join("");
+  }
+
+  document.getElementById("faces").innerHTML = apps.slice(0, 5).map(function (a) {
+    return '<img src="/family/icons/' + a.key + '.jpg" alt="" width="44" height="44">';
+  }).join("");
+
+  document.getElementById("lang").addEventListener("click", function () {
+    lang = lang === "ja" ? "en" : "ja";
+    try { localStorage.setItem("family_lang", lang); } catch (e) {}
+    render();
+  });
+  render();
+})();
+</script>
+</body>
+</html>
