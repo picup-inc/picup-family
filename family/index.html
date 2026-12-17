@@ -45,6 +45,7 @@ main { max-width: 760px; margin: 0 auto; padding: 14px 16px 40px; }
 h1 { font-size: 26px; line-height: 1.4; margin: 0; letter-spacing: .02em; }
 .lead { margin: 8px 0 0; font-size: 15px; color: var(--muted); }
 .lead strong { color: var(--accent); }
+.lead .ln { display: inline-block; }
 .list { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
 @media (min-width: 640px) { .list { grid-template-columns: 1fr 1fr; } }
 .app {
@@ -87,7 +88,7 @@ footer { text-align: center; font-size: 12px; color: var(--muted); margin-top: 2
   <div class="hero">
     <div class="faces" id="faces" aria-hidden="true"></div>
     <h1 data-ja="ピカップの アプリ" data-en="Apps by Picup">ピカップの アプリ</h1>
-    <p class="lead" data-ja="こどもと あそべる ゲームから、おとなの 毎日に 役立つ アプリまで。" data-en="From games to play with your kids to handy apps for everyday life.">こどもと あそべる ゲームから、おとなの 毎日に 役立つ アプリまで。</p>
+    <p class="lead" data-ja="&lt;span class=ln&gt;こどもと あそべる ゲームから、&lt;/span&gt;&lt;br&gt;&lt;span class=ln&gt;おとなの 毎日に 役立つ アプリまで。&lt;/span&gt;" data-en="From games to play with your kids to handy apps for everyday life."><span class=ln>こどもと あそべる ゲームから、</span><br><span class=ln>おとなの 毎日に 役立つ アプリまで。</span></p>
   </div>
 
   <section class="newsec" id="newsec" hidden>
