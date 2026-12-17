@@ -4,7 +4,7 @@
   - ios / android: ストアの ID。live: true で ストアの ボタンに、false で「もうすぐ」に。
     ストアに 出たら、その アプリの live を true に 1 か所 直すだけ。
   - kids: true は「こども」、false は「おとなも」。
-  - released: App Store に出た日。新しい順に5つまでを、いちばん上の「新作」に出す（15日たつと消える）。
+  - released: App Store に出た日。新しい順に5つまでを、いちばん上の「新作」に出す（30日・1か月たつと消える）。
     毎日の自動更新（~/bin/hp_release_update.py）が、ストアに出た日に入れる。
 */
 window.FAMILY_APPS = [
