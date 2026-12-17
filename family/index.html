@@ -135,8 +135,8 @@ footer { text-align: center; font-size: 12px; color: var(--muted); margin-top: 2
     return '<span class="store soon"><span><small>' + dev + '</small>' + t.soon + '</span></span>';
   }
 
-  /* 新作：App Store に出て 45 日以内のものを、新しい順に 3 つまで。ぜんぶの一覧（にんき順）はそのまま */
-  var NEW_DAYS = 45, NEW_MAX = 3;
+  /* 新作：App Store に出て 15 日以内のものを、新しい順に 3 つまで。ぜんぶの一覧（にんき順）はそのまま */
+  var NEW_DAYS = 15, NEW_MAX = 3;
   var today = new Date();
   function isNew(a) {
     if (!a.released || !(a.ios && a.ios.live)) return false;
