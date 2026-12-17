@@ -68,6 +68,14 @@ h1 { font-size: 26px; line-height: 1.4; margin: 0; letter-spacing: .02em; }
 .store small { font-weight: 400; opacity: .8; font-size: 11px; display: block; line-height: 1.1; }
 .store span { line-height: 1.2; text-align: left; }
 .store.soon { background: transparent; border: 1.5px dashed var(--border); color: var(--muted); font-weight: 400; }
+.newsec { margin: 0 0 22px; padding: 14px; border-radius: 22px; background: linear-gradient(135deg, #ffe1cf, #fff0dc); border: 1px solid #f6c9a8; }
+.newsec h2.sec { margin: 0 0 10px; font-size: 17px; display: flex; align-items: center; gap: 8px; }
+.newsec h2.sec .spark { color: var(--accent); }
+.newsec .list { gap: 10px; }
+.newsec .app { border-color: #f6c9a8; box-shadow: 0 3px 10px rgba(240,138,93,.12); }
+.badge-new { display: inline-block; font-size: 11px; font-weight: 700; line-height: 1; padding: 4px 7px; border-radius: 6px; background: var(--accent); color: #fff; margin-right: 6px; vertical-align: 3px; letter-spacing: .04em; }
+.released { display: block; font-size: 12px; color: var(--accent); margin-top: 2px; }
+h2.all-title { font-size: 15px; color: var(--muted); margin: 0 0 10px; font-weight: 700; }
 .note { text-align: center; font-size: 13px; color: var(--muted); margin: 22px 0 0; }
 footer { text-align: center; font-size: 12px; color: var(--muted); margin-top: 26px; }
 </style>
@@ -82,6 +90,12 @@ footer { text-align: center; font-size: 12px; color: var(--muted); margin-top: 2
     <p class="lead" data-ja="こどもと あそべる ゲームから、おとなの 毎日に 役立つ アプリまで。" data-en="From games to play with your kids to handy apps for everyday life.">こどもと あそべる ゲームから、おとなの 毎日に 役立つ アプリまで。</p>
   </div>
 
+  <section class="newsec" id="newsec" hidden>
+    <h2 class="sec"><span class="spark" aria-hidden="true">✦</span><span data-ja="新作" data-en="New releases">新作</span></h2>
+    <ul class="list" id="newlist"></ul>
+  </section>
+
+  <h2 class="all-title" id="alltitle" hidden data-ja="ぜんぶの アプリ（にんき順）" data-en="All apps (most popular first)">ぜんぶの アプリ（にんき順）</h2>
   <ul class="list" id="list"></ul>
 
   <p class="note" data-ja="「もうすぐ」の アプリは、ストアに 出たら ここから 入れられます。" data-en="Apps marked “Coming soon” will be linked here once they are in the store.">「もうすぐ」の アプリは、ストアに 出たら ここから 入れられます。</p>
@@ -103,8 +117,8 @@ footer { text-align: center; font-size: 12px; color: var(--muted); margin-top: 2
   if (lang !== "ja" && lang !== "en") lang = /^ja/i.test(navigator.language || "ja") ? "ja" : "en";
 
   var T = {
-    ja: { kids: "こども", all: "おとなも", soon: "もうすぐ", more: "くわしく" },
-    en: { kids: "Kids", all: "All ages", soon: "Coming soon", more: "Details" }
+    ja: { kids: "こども", all: "おとなも", soon: "もうすぐ", more: "くわしく", rel: "配信" },
+    en: { kids: "Kids", all: "All ages", soon: "Coming soon", more: "Details", rel: "Released" }
   };
 
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
@@ -121,6 +135,36 @@ footer { text-align: center; font-size: 12px; color: var(--muted); margin-top: 2
     return '<span class="store soon"><span><small>' + dev + '</small>' + t.soon + '</span></span>';
   }
 
+  /* 新作：App Store に出て 45 日以内のものを、新しい順に 3 つまで。ぜんぶの一覧（にんき順）はそのまま */
+  var NEW_DAYS = 45, NEW_MAX = 3;
+  var today = new Date();
+  function isNew(a) {
+    if (!a.released || !(a.ios && a.ios.live)) return false;
+    var d = new Date(a.released + "T00:00:00+09:00");
+    return (today - d) / 86400000 <= NEW_DAYS;
+  }
+  var newApps = apps.filter(isNew).sort(function (x, y) { return x.released < y.released ? 1 : -1; }).slice(0, NEW_MAX);
+  var newKeys = newApps.map(function (a) { return a.key; });
+
+  function relText(a, t) {
+    var p = a.released.split("-");
+    return lang === "ja" ? (+p[1]) + "/" + (+p[2]) + " " + t.rel : t.rel + " " + ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][+p[1] - 1] + " " + (+p[2]);
+  }
+
+  function card(a, t, order, inNew) {
+      var name = lang === "ja" ? a.name : a.en;
+      var sub = lang === "ja" ? a.sub : a.subEn;
+      var icon = '<img src="/family/icons/' + a.key + '.jpg" alt="" width="72" height="72" loading="lazy" onerror="this.outerHTML=\'<span class=ph></span>\'">';
+      var title = a.page ? '<a href="' + a.page + '">' + esc(name) + '</a>' : esc(name);
+      var isN = newKeys.indexOf(a.key) >= 0;
+      return '<li class="app">' + icon +
+        '<h2>' + (isN ? '<span class="badge-new">NEW</span>' : '') + title +
+        (inNew ? '<span class="released">' + relText(a, t) + '</span>' : '') + '</h2>' +
+        '<p class="sub"><span class="tag ' + (a.kids ? "kids" : "all") + '">' + (a.kids ? t.kids : t.all) + '</span>' + esc(sub) + '</p>' +
+        '<div class="stores">' + order.map(function (k) { return storeBtn(k, a[k], t); }).join("") + '</div>' +
+        '</li>';
+  }
+
   function render() {
     var t = T[lang];
     document.documentElement.lang = lang;
@@ -129,17 +173,10 @@ footer { text-align: center; font-size: 12px; color: var(--muted); margin-top: 2
     document.getElementById("lang").textContent = lang === "ja" ? "English" : "日本語";
 
     var order = isAndroid ? ["android", "ios"] : ["ios", "android"];
-    document.getElementById("list").innerHTML = apps.map(function (a) {
-      var name = lang === "ja" ? a.name : a.en;
-      var sub = lang === "ja" ? a.sub : a.subEn;
-      var icon = '<img src="/family/icons/' + a.key + '.jpg" alt="" width="72" height="72" loading="lazy" onerror="this.outerHTML=\'<span class=ph></span>\'">';
-      var title = a.page ? '<a href="' + a.page + '">' + esc(name) + '</a>' : esc(name);
-      return '<li class="app">' + icon +
-        '<h2>' + title + '</h2>' +
-        '<p class="sub"><span class="tag ' + (a.kids ? "kids" : "all") + '">' + (a.kids ? t.kids : t.all) + '</span>' + esc(sub) + '</p>' +
-        '<div class="stores">' + order.map(function (k) { return storeBtn(k, a[k], t); }).join("") + '</div>' +
-        '</li>';
-    }).join("");
+    document.getElementById("newsec").hidden = newApps.length === 0;
+    document.getElementById("alltitle").hidden = newApps.length === 0;
+    document.getElementById("newlist").innerHTML = newApps.map(function (a) { return card(a, t, order, true); }).join("");
+    document.getElementById("list").innerHTML = apps.map(function (a) { return card(a, t, order, false); }).join("");
   }
 
   document.getElementById("faces").innerHTML = apps.slice(0, 5).map(function (a) {
