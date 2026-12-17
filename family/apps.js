@@ -49,7 +49,7 @@ window.FAMILY_APPS = [
   { key: "himato-bushi", show: true, kids: false, page: "/apps/himato-bushi",
     name: "ひまto武士", en: "Hima to Bushi",
     sub: "ひまつぶし和風ミニゲーム集", subEn: "Japanese-style mini games",
-    ios: { id: "6831624461", live: false }, android: { id: "jp.co.picup.himatobushi", live: false } },
+    ios: { id: "6831624461", live: false }, android: { id: "jp.co.picup.himatobushi", live: true } },
   { key: "tree-diary", show: true, kids: false,
     name: "ツリー日記", en: "Tree Diary",
     sub: "季節の扉をあけて、今日をひとこと", subEn: "Open a seasonal door each day",
