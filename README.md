@@ -1,4 +1,4 @@
-# ピックアップの アプリ（picup.co.jp/family）
+# ピカップの アプリ（picup.co.jp/family）
 
 このページだけの置き場です。ここを直して main に push すると、1〜2 分で https://picup.co.jp/family に出ます。
 
