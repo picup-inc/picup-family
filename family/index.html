@@ -136,11 +136,11 @@ footer { text-align: center; font-size: 12px; color: var(--muted); margin-top: 2
     return '<span class="store soon"><span><small>' + dev + '</small>' + t.soon + '</span></span>';
   }
 
-  /* 新作：App Store に出て 30 日以内のものを、新しい順に 5 つまで。ぜんぶの一覧（にんき順）はそのまま */
+  /* 新作：App Store か Google Play に出て 30 日以内のものを、新しい順に 5 つまで。ぜんぶの一覧（にんき順）はそのまま */
   var NEW_DAYS = 30, NEW_MAX = 5;
   var today = new Date();
   function isNew(a) {
-    if (!a.released || !(a.ios && a.ios.live)) return false;
+    if (!a.released || !((a.ios && a.ios.live) || (a.android && a.android.live))) return false;
     var d = new Date(a.released + "T00:00:00+09:00");
     return (today - d) / 86400000 <= NEW_DAYS;
   }

@@ -4,7 +4,7 @@
   - ios / android: ストアの ID。live: true で ストアの ボタンに、false で「もうすぐ」に。
     ストアに 出たら、その アプリの live を true に 1 か所 直すだけ。
   - kids: true は「こども」、false は「おとなも」。
-  - released: App Store に出た日。新しい順に5つまでを、いちばん上の「新作」に出す（30日・1か月たつと消える）。
+  - released: App Store か Google Play の、先に出たほうの日。新しい順に5つまでを、いちばん上の「新作」に出す（30日・1か月たつと消える）。
     毎日の自動更新（~/bin/hp_release_update.py）が、ストアに出た日に入れる。
 */
 window.FAMILY_APPS = [
@@ -46,7 +46,7 @@ window.FAMILY_APPS = [
     name: "テディ＆ハグ", en: "Teddy & Hug",
     sub: "ぎゅっと抱きしめてくれる、もこもこのくま", subEn: "A fluffy bear that hugs you",
     ios: { id: "6838207464", live: true }, android: { id: "jp.co.picup.teddy_hug", live: true } },
-  { key: "himato-bushi", show: true, kids: false, page: "/apps/himato-bushi",
+  { key: "himato-bushi", released: "2026-12-17", show: true, kids: false, page: "/apps/himato-bushi",
     name: "ひまto武士", en: "Hima to Bushi",
     sub: "ひまつぶし和風ミニゲーム集", subEn: "Japanese-style mini games",
     ios: { id: "6831624461", live: false }, android: { id: "jp.co.picup.himatobushi", live: true } },
