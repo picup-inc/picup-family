@@ -17,7 +17,7 @@ window.FAMILY_APPS = [
   { key: "advent-tree", released: "2026-12-10", show: true, kids: false,
     name: "アドベントツリー", en: "Advent Tree",
     sub: "クリスマスまで毎日ひらくカウントダウン", subEn: "A daily countdown to Christmas",
-    ios: { id: "6832013543", live: true }, android: { id: "jp.co.picup.adventdiaryluxury", live: false } },
+    ios: { id: "6832013543", live: true }, android: { id: "jp.co.picup.adventdiaryluxury", live: true } },
   { key: "stress-monster", released: "2026-11-10", show: true, kids: false, page: "/apps/stressmonster",
     name: "ストレスモンスター", en: "Stress Monster",
     sub: "ストレスを飲んで育つ、ゆるこわペット", subEn: "A spooky-cute pet that drinks your stress",
