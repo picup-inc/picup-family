@@ -57,7 +57,7 @@ window.FAMILY_APPS = [
   { key: "hoseki-sagashi", released: "2026-12-19", show: true, kids: true,
     name: "宝石さがし", en: "Gem Hunt",
     sub: "ほって、けずって、宝石をあつめよう", subEn: "Scratch rocks & collect gems",
-    ios: { id: "6835086579", live: true }, android: { id: "jp.co.picup.housekisagashi", live: false } },
+    ios: { id: "6835086579", live: true }, android: { id: "jp.co.picup.housekisagashi", live: true } },
   { key: "cheezoo", released: "2026-12-24", show: true, kids: false, page: "/apps/cheezoo",
     name: "Cheezoo（チーズー）", en: "Cheezoo",
     sub: "かわいいチーズの動物たちと6つのミニゲーム", subEn: "Mini games with cute cheese animals",
