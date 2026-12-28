@@ -70,6 +70,10 @@ window.FAMILY_APPS = [
     name: "あむころベビー", en: "AmuKoro Baby",
     sub: "毛糸ポンポン赤ちゃんのパズル", subEn: "Yarn-pompom baby puzzles",
     ios: { id: "6831624446", live: false }, android: { id: "jp.co.picup.amukorobaby", live: false } },
+  { key: "fukuasobi", released: "2026-12-27", show: true, kids: false,
+    name: "ふくあそび", en: "Fukuasobi",
+    sub: "おみくじ・おせちパズル・お正月まめちしき", subEn: "Omikuji, osechi puzzles & New Year facts",
+    ios: { id: "6847680830", live: true }, android: { id: "jp.co.picup.fukuasobi", live: false } },
 
   /* おためし版：今は 出さない（出すときは show: true と ID を 入れる） */
   { key: "amukoro-animal", show: false, kids: true, name: "あむころアニマル", en: "Amukoro Animals",
