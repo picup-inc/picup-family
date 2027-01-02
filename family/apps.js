@@ -74,6 +74,10 @@ window.FAMILY_APPS = [
     name: "ふくあそび", en: "Fukuasobi",
     sub: "おみくじ・おせちパズル・お正月まめちしき", subEn: "Omikuji, osechi puzzles & New Year facts",
     ios: { id: "6847680830", live: true }, android: { id: "jp.co.picup.fukuasobi", live: false } },
+  { key: "yamiochi", released: "2026-12-31", show: true, kids: true,
+    name: "闇落ち", en: "YAMIOCHI: Dress Up",
+    sub: "光と闇の きせかえ・メイク・香水ものがたり", subEn: "An angel & devil dress-up story",
+    ios: { id: "6846304689", live: true }, android: { id: "jp.co.picup.yamiochi", live: false } },
 
   /* おためし版：今は 出さない（出すときは show: true と ID を 入れる） */
   { key: "amukoro-animal", show: false, kids: true, name: "あむころアニマル", en: "Amukoro Animals",
